@@ -2,17 +2,7 @@ namespace WebLens.Core.Services;
 
 using SharpPcap;
 using WebLens.Core.Services.Contracts;
-
-public class PacketData(RawCapture rawPacket)
-{
-    public readonly string date = rawPacket.Timeval.Date.ToString();
-    public readonly int milliseconds = rawPacket.Timeval.Date.Millisecond;
-    public readonly string linkLayerType = rawPacket.LinkLayerType.ToString();
-    public readonly byte[] data = rawPacket.Data;
-
-    override public string ToString() =>
-        $"At: {date}:{milliseconds}: MAC:{linkLayerType} -> MAC:{data}";
-}
+using WebLens.Core.Models;
 
 public class NetworkCaptureService(ICaptureDevice device) : INetworkCaptureService
 {
@@ -25,17 +15,15 @@ public class NetworkCaptureService(ICaptureDevice device) : INetworkCaptureServi
         device.StartCapture();
     }
 
-    private void OnPacketArrival(object sender, PacketCapture e)
-    {
-        var rawPacket = e.GetPacket();
-        var packetInfo = new PacketData(rawPacket);
-        OnPacketCaptured?.Invoke(this, packetInfo);
-    }
-
     public void StopCapture()
     {
         device.OnPacketArrival -= OnPacketArrival;
         device.StopCapture();
         device.Close();
+    }
+
+    private void OnPacketArrival(object sender, PacketCapture e)
+    {
+        OnPacketCaptured?.Invoke(this, new PacketData(e));
     }
 }
