@@ -1,12 +1,14 @@
-namespace WebLens.Core.Services;
-
 using SharpPcap;
 using WebLens.Core.Services.Contracts;
 using WebLens.Core.Models;
 using WebLens.Core.Constants;
 
-public class NetworkCaptureService(ICaptureDevice device) : INetworkCaptureService
+namespace WebLens.Core.Services;
+
+public class NetworkCaptureService(NetworkDevice networkDevice) :
+    INetworkCaptureService
 {
+    private readonly ICaptureDevice device = networkDevice.CaptureDevice;
     public event EventHandler<PacketData>? OnPacketCaptured;
 
     public void StartCapture(

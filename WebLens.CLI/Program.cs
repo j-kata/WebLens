@@ -1,9 +1,8 @@
-﻿using SharpPcap;
-using WebLens.Core.Services;
+﻿using WebLens.Core.Services;
 
-var devices = CaptureDeviceList.Instance;
-var device = devices[0];
-var networkCaptureService = new NetworkCaptureService(device);
+var deviceService = new NetworkDeviceService();
+var devices = deviceService.GetNetworkDevices().ToList();
+var networkCaptureService = new NetworkCaptureService(devices[0]);
 
 networkCaptureService.OnPacketCaptured += (sender, packet) =>
     Console.WriteLine(packet);

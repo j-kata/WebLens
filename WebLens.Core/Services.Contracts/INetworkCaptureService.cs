@@ -1,7 +1,7 @@
-namespace WebLens.Core.Services.Contracts;
-
 using WebLens.Core.Constants;
 using WebLens.Core.Models;
+
+namespace WebLens.Core.Services.Contracts;
 
 public interface INetworkCaptureService
 {
