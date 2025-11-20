@@ -3,15 +3,18 @@ namespace WebLens.Core.Services;
 using SharpPcap;
 using WebLens.Core.Services.Contracts;
 using WebLens.Core.Models;
+using WebLens.Core.Constants;
 
 public class NetworkCaptureService(ICaptureDevice device) : INetworkCaptureService
 {
     public event EventHandler<PacketData>? OnPacketCaptured;
 
-    public void StartCapture()
+    public void StartCapture(
+        CaptureMode mode = CaptureMode.Promiscuous,
+        int readTimeoutMilliseconds = 1000)
     {
         device.OnPacketArrival += OnPacketArrival;
-        device.Open(DeviceModes.Promiscuous, 1000);
+        device.Open(MapToDeviceModes(mode), readTimeoutMilliseconds);
         device.StartCapture();
     }
 
@@ -22,8 +25,18 @@ public class NetworkCaptureService(ICaptureDevice device) : INetworkCaptureServi
         device.Close();
     }
 
-    private void OnPacketArrival(object sender, PacketCapture e)
-    {
+    private void OnPacketArrival(object sender, PacketCapture e) =>
         OnPacketCaptured?.Invoke(this, new PacketData(e));
-    }
+
+    private static DeviceModes MapToDeviceModes(CaptureMode mode) =>
+        mode switch
+        {
+            CaptureMode.None => DeviceModes.None,
+            CaptureMode.Promiscuous => DeviceModes.Promiscuous,
+            CaptureMode.DataTransferUdp => DeviceModes.DataTransferUdp,
+            CaptureMode.NoCaptureRemote => DeviceModes.NoCaptureRemote,
+            CaptureMode.NoCaptureLocal => DeviceModes.NoCaptureLocal,
+            CaptureMode.MaxResponsiveness => DeviceModes.MaxResponsiveness,
+            _ => DeviceModes.None
+        };
 }
