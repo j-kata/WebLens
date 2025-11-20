@@ -2,7 +2,7 @@ using WebLens.Core.Models;
 
 namespace WebLens.Core.Services.Contracts;
 
-public interface INetworkDeviceService
+public interface IDeviceService
 {
     IEnumerable<NetworkDevice> GetNetworkDevices();
 }

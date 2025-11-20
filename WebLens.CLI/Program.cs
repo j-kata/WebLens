@@ -1,8 +1,8 @@
 ﻿using WebLens.Core.Services;
 
-var deviceService = new NetworkDeviceService();
+var deviceService = new DeviceService();
 var devices = deviceService.GetNetworkDevices().ToList();
-var networkCaptureService = new NetworkCaptureService(devices[0]);
+var networkCaptureService = new CaptureService(devices[0]);
 
 networkCaptureService.OnPacketCaptured += (sender, packet) =>
     Console.WriteLine(packet);

@@ -3,7 +3,7 @@ using WebLens.Core.Models;
 
 namespace WebLens.Core.Services.Contracts;
 
-public interface INetworkCaptureService
+public interface ICaptureService
 {
     event EventHandler<PacketData>? OnPacketCaptured;
     void StartCapture(CaptureMode mode, int readTimeoutMilliseconds);

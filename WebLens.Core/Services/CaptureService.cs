@@ -5,8 +5,8 @@ using WebLens.Core.Constants;
 
 namespace WebLens.Core.Services;
 
-public class NetworkCaptureService(NetworkDevice networkDevice) :
-    INetworkCaptureService
+public class CaptureService(NetworkDevice networkDevice) :
+    ICaptureService
 {
     private readonly ICaptureDevice device = networkDevice.CaptureDevice;
     public event EventHandler<PacketData>? OnPacketCaptured;

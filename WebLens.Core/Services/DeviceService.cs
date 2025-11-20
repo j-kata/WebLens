@@ -3,7 +3,7 @@ using WebLens.Core.Services.Contracts;
 
 namespace WebLens.Core.Services;
 
-public class NetworkDeviceService() : INetworkDeviceService
+public class DeviceService() : IDeviceService
 {
     public IEnumerable<NetworkDevice> GetNetworkDevices()
     {
