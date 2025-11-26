@@ -9,22 +9,30 @@ public class CaptureService(NetworkDevice networkDevice) :
     ICaptureService
 {
     private readonly ICaptureDevice device = networkDevice.CaptureDevice;
+    private bool isCapturing = false;
     public event EventHandler<PacketData>? OnPacketCaptured;
 
     public void StartCapture(
         CaptureMode mode = CaptureMode.Promiscuous,
         int readTimeoutMilliseconds = 1000)
     {
+        if (isCapturing)
+            throw new InvalidOperationException("Capture is already running. Call StopCapture() first.");
+
         device.OnPacketArrival += OnPacketArrival;
         device.Open(MapToDeviceModes(mode), readTimeoutMilliseconds);
         device.StartCapture();
+        isCapturing = true;
     }
 
     public void StopCapture()
     {
+        if (!isCapturing) return;
+
         device.OnPacketArrival -= OnPacketArrival;
         device.StopCapture();
         device.Close();
+        isCapturing = false;
     }
 
     private void OnPacketArrival(object sender, PacketCapture e) =>
