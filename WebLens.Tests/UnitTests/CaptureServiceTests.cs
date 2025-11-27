@@ -120,7 +120,7 @@ public class CaptureServiceTests
     [Fact]
     public void OnPacketCaptured_CanUnsubscribeFromEvent()
     {
-        EventHandler<PacketData> handler = (sender, packet) => { };
+        EventHandler<CapturedPacket> handler = (sender, packet) => { };
 
         _service.OnPacketCaptured += handler;
         _service.OnPacketCaptured -= handler;

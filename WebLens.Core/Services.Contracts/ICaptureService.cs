@@ -5,7 +5,7 @@ namespace WebLens.Core.Services.Contracts;
 
 public interface ICaptureService
 {
-    event EventHandler<PacketData>? OnPacketCaptured;
+    event EventHandler<CapturedPacket>? OnPacketCaptured;
     void StartCapture(CaptureMode mode, int readTimeoutMilliseconds);
     void StopCapture();
 }

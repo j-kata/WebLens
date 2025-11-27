@@ -10,7 +10,7 @@ public class CaptureService(NetworkDevice networkDevice) :
 {
     private readonly ICaptureDevice device = networkDevice.CaptureDevice;
     private bool isCapturing = false;
-    public event EventHandler<PacketData>? OnPacketCaptured;
+    public event EventHandler<CapturedPacket>? OnPacketCaptured;
 
     public void StartCapture(
         CaptureMode mode = CaptureMode.Promiscuous,
@@ -36,7 +36,7 @@ public class CaptureService(NetworkDevice networkDevice) :
     }
 
     private void OnPacketArrival(object sender, PacketCapture e) =>
-        OnPacketCaptured?.Invoke(this, new PacketData(e));
+        OnPacketCaptured?.Invoke(this, new CapturedPacket(e));
 
     private static DeviceModes MapToDeviceModes(CaptureMode mode) =>
         mode switch
