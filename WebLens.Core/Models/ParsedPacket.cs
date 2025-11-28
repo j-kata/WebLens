@@ -4,16 +4,16 @@ using WebLens.Core.Models.ProtocolData;
 namespace WebLens.Core.Models;
 
 public class ParsedPacket(
-    TcpInfo? tcpData, UdpInfo? udpData,
-    IpInfo? ipData, EthernetInfo? ethernetData,
-    ArpInfo? arpData,
+    TcpInfo? tcpInfo, UdpInfo? udpInfo,
+    IpInfo? ipInfo, EthernetInfo? ethernetInfo,
+    ArpInfo? arpInfo,
     DateTime timestamp, int length)
 {
-    public TcpInfo? TcpData { get; init; } = tcpData;
-    public UdpInfo? UdpData { get; init; } = udpData;
-    public IpInfo? IpData { get; init; } = ipData;
-    public EthernetInfo? EthernetData { get; init; } = ethernetData;
-    public ArpInfo? ArpData { get; init; } = arpData;
+    public TcpInfo? TcpInfo { get; init; } = tcpInfo;
+    public UdpInfo? UdpInfo { get; init; } = udpInfo;
+    public IpInfo? IpInfo { get; init; } = ipInfo;
+    public EthernetInfo? EthernetInfo { get; init; } = ethernetInfo;
+    public ArpInfo? ArpInfo { get; init; } = arpInfo;
     public DateTime Timestamp { get; init; } = timestamp;
     public int Length { get; init; } = length;
 
@@ -21,11 +21,11 @@ public class ParsedPacket(
     {
         StringBuilder sb = new();
         sb.AppendLine($"Parsed Packet at {Timestamp}, Length: {Length} bytes");
-        if (TcpData != null) sb.AppendLine($"TCP: {TcpData}");
-        if (UdpData != null) sb.AppendLine($"UDP: {UdpData}");
-        if (IpData != null) sb.AppendLine($"IP: {IpData}");
-        if (EthernetData != null) sb.AppendLine($"Ethernet: {EthernetData}");
-        if (ArpData != null) sb.AppendLine($"ARP: {ArpData}");
+        if (TcpInfo != null) sb.AppendLine($"TCP: {TcpInfo}");
+        if (UdpInfo != null) sb.AppendLine($"UDP: {UdpInfo}");
+        if (IpInfo != null) sb.AppendLine($"IP: {IpInfo}");
+        if (EthernetInfo != null) sb.AppendLine($"Ethernet: {EthernetInfo}");
+        if (ArpInfo != null) sb.AppendLine($"ARP: {ArpInfo}");
         return sb.ToString();
     }
 }

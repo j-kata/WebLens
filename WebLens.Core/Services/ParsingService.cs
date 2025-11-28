@@ -12,16 +12,16 @@ public static class ParsingService
         var parsed = Packet.ParsePacket(capturedPacket.LinkLayerType, capturedPacket.RawData);
 
         return new ParsedPacket(
-            tcpData: ExtractTcpData(parsed),
-            udpData: ExtractUdpData(parsed),
-            ipData: ExtractIpData(parsed),
-            ethernetData: ExtractEthernetData(parsed),
-            arpData: ExtractArpData(parsed),
+            tcpInfo: ExtractTcpInfo(parsed),
+            udpInfo: ExtractUdpInfo(parsed),
+            ipInfo: ExtractIpInfo(parsed),
+            ethernetInfo: ExtractEthernetInfo(parsed),
+            arpInfo: ExtractArpInfo(parsed),
             timestamp: capturedPacket.Timestamp,
             length: capturedPacket.Length);
     }
 
-    private static UdpInfo? ExtractUdpData(Packet packet)
+    private static UdpInfo? ExtractUdpInfo(Packet packet)
     {
         var udp = packet.Extract<UdpPacket>();
         if (udp == null) return null;
@@ -31,7 +31,7 @@ public static class ParsingService
                            length: udp.Length);
     }
 
-    private static TcpInfo? ExtractTcpData(Packet packet)
+    private static TcpInfo? ExtractTcpInfo(Packet packet)
     {
         var tcp = packet.Extract<TcpPacket>();
         if (tcp == null) return null;
@@ -56,7 +56,7 @@ public static class ParsingService
         return flags;
     }
 
-    private static IpInfo? ExtractIpData(Packet packet)
+    private static IpInfo? ExtractIpInfo(Packet packet)
     {
         var ip = packet.Extract<IPPacket>();
         if (ip == null) return null;
@@ -68,7 +68,7 @@ public static class ParsingService
                           ttl: ip.TimeToLive);
     }
 
-    private static EthernetInfo? ExtractEthernetData(Packet packet)
+    private static EthernetInfo? ExtractEthernetInfo(Packet packet)
     {
         var ethernet = packet.Extract<EthernetPacket>();
         if (ethernet == null) return null;
@@ -78,7 +78,7 @@ public static class ParsingService
                                 type: ethernet.Type.ToString());
     }
 
-    private static ArpInfo? ExtractArpData(Packet packet)
+    private static ArpInfo? ExtractArpInfo(Packet packet)
     {
         var arp = packet.Extract<ArpPacket>();
         if (arp == null) return null;
