@@ -54,4 +54,14 @@ public static class ParsingService
                           protocol: ip.Protocol.ToString(),
                           ttl: ip.TimeToLive);
     }
+
+    private static EthernetInfo? ExtractEthernetData(Packet packet)
+    {
+        var ethernet = packet.Extract<EthernetPacket>();
+        if (ethernet == null) return null;
+
+        return new EthernetInfo(sourceMac: ethernet.SourceHardwareAddress.ToString(),
+                                destinationMac: ethernet.DestinationHardwareAddress.ToString(),
+                                type: ethernet.Type.ToString());
+    }
 }
