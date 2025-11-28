@@ -1,0 +1,35 @@
+using PacketDotNet;
+using WebLens.Core.Constants;
+using WebLens.Core.Models;
+using WebLens.Core.Models.ProtocolData;
+
+namespace WebLens.Core.Services;
+
+public static class ParsingService
+{
+
+    private static TcpInfo? ExtractTcpData(Packet packet)
+    {
+        var tcp = packet.Extract<TcpPacket>();
+        if (tcp == null) return null;
+
+        return new TcpInfo(sourcePort: tcp.SourcePort,
+                           destinationPort: tcp.DestinationPort,
+                           sequenceNumber: tcp.SequenceNumber,
+                           acknowledgmentNumber: tcp.AcknowledgmentNumber,
+                           windowSize: tcp.WindowSize,
+                           flags: GetTcpFlags(tcp));
+    }
+
+    private static TcpFlags GetTcpFlags(TcpPacket tcp)
+    {
+        TcpFlags flags = 0;
+        if (tcp.Synchronize) flags |= TcpFlags.SYN;
+        if (tcp.Acknowledgment) flags |= TcpFlags.ACK;
+        if (tcp.Finished) flags |= TcpFlags.FIN;
+        if (tcp.Reset) flags |= TcpFlags.RST;
+        if (tcp.Push) flags |= TcpFlags.PSH;
+        if (tcp.Urgent) flags |= TcpFlags.URG;
+        return flags;
+    }
+}
