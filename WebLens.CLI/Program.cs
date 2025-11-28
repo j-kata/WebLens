@@ -1,11 +1,16 @@
-﻿using WebLens.Core.Services;
+﻿using PacketDotNet;
+using WebLens.Core.Services;
 
 var deviceService = new DeviceService();
 var devices = deviceService.GetNetworkDevices().ToList();
 var networkCaptureService = new CaptureService(devices[0]);
 
 networkCaptureService.OnPacketCaptured += (sender, packet) =>
-    Console.WriteLine(packet);
+{
+    var parsedPacket = ParsingService.Parse(packet);
+    Console.WriteLine(parsedPacket);
+    Console.WriteLine("----");
+};
 
 networkCaptureService.StartCapture();
 

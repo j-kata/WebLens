@@ -7,6 +7,18 @@ namespace WebLens.Core.Services;
 
 public static class ParsingService
 {
+    public static ParsedPacket Parse(CapturedPacket capturedPacket)
+    {
+        var parsed = Packet.ParsePacket(capturedPacket.LinkLayerType, capturedPacket.RawData);
+
+        return new ParsedPacket(
+            tcpData: ExtractTcpData(parsed),
+            udpData: ExtractUdpData(parsed),
+            ipData: ExtractIpData(parsed),
+            ethernetData: ExtractEthernetData(parsed),
+            timestamp: capturedPacket.Timestamp,
+            length: capturedPacket.Length);
+    }
 
     private static UdpInfo? ExtractUdpData(Packet packet)
     {
