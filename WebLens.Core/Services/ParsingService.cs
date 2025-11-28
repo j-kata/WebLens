@@ -8,6 +8,16 @@ namespace WebLens.Core.Services;
 public static class ParsingService
 {
 
+    private static UdpInfo? ExtractUdpData(Packet packet)
+    {
+        var udp = packet.Extract<UdpPacket>();
+        if (udp == null) return null;
+
+        return new UdpInfo(sourcePort: udp.SourcePort,
+                           destinationPort: udp.DestinationPort,
+                           length: udp.Length);
+    }
+
     private static TcpInfo? ExtractTcpData(Packet packet)
     {
         var tcp = packet.Extract<TcpPacket>();
