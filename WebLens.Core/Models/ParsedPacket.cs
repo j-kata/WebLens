@@ -4,11 +4,13 @@ using WebLens.Core.Models.ProtocolData;
 namespace WebLens.Core.Models;
 
 public class ParsedPacket(
+    AppInfo? appInfo,
     TcpInfo? tcpInfo, UdpInfo? udpInfo,
-    IpInfo? ipInfo, EthernetInfo? ethernetInfo,
-    ArpInfo? arpInfo,
+    IpInfo? ipInfo,
+    EthernetInfo? ethernetInfo, ArpInfo? arpInfo,
     DateTime timestamp, int length)
 {
+    public AppInfo? AppInfo { get; init; } = appInfo;
     public TcpInfo? TcpInfo { get; init; } = tcpInfo;
     public UdpInfo? UdpInfo { get; init; } = udpInfo;
     public IpInfo? IpInfo { get; init; } = ipInfo;
@@ -21,6 +23,7 @@ public class ParsedPacket(
     {
         StringBuilder sb = new();
         sb.AppendLine($"Parsed Packet at {Timestamp}, Length: {Length} bytes");
+        if (AppInfo != null) sb.AppendLine($"Application: {AppInfo}");
         if (TcpInfo != null) sb.AppendLine($"TCP: {TcpInfo}");
         if (UdpInfo != null) sb.AppendLine($"UDP: {UdpInfo}");
         if (IpInfo != null) sb.AppendLine($"IP: {IpInfo}");
