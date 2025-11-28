@@ -42,4 +42,16 @@ public static class ParsingService
         if (tcp.Urgent) flags |= TcpFlags.URG;
         return flags;
     }
+
+    private static IpInfo? ExtractIpData(Packet packet)
+    {
+        var ip = packet.Extract<IPPacket>();
+        if (ip == null) return null;
+
+        return new IpInfo(sourceIp: ip.SourceAddress.ToString(),
+                          destinationIp: ip.DestinationAddress.ToString(),
+                          version: ip.Version.ToString(),
+                          protocol: ip.Protocol.ToString(),
+                          ttl: ip.TimeToLive);
+    }
 }
