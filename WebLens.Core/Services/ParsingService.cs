@@ -16,6 +16,7 @@ public static class ParsingService
             udpData: ExtractUdpData(parsed),
             ipData: ExtractIpData(parsed),
             ethernetData: ExtractEthernetData(parsed),
+            arpData: ExtractArpData(parsed),
             timestamp: capturedPacket.Timestamp,
             length: capturedPacket.Length);
     }
@@ -75,5 +76,18 @@ public static class ParsingService
         return new EthernetInfo(sourceMac: ethernet.SourceHardwareAddress.ToString(),
                                 destinationMac: ethernet.DestinationHardwareAddress.ToString(),
                                 type: ethernet.Type.ToString());
+    }
+
+    private static ArpInfo? ExtractArpData(Packet packet)
+    {
+        var arp = packet.Extract<ArpPacket>();
+        if (arp == null) return null;
+
+        return new ArpInfo(
+            senderMac: arp.SenderHardwareAddress.ToString(),
+            senderIp: arp.SenderProtocolAddress.ToString(),
+            targetMac: arp.TargetHardwareAddress.ToString(),
+            targetIp: arp.TargetProtocolAddress.ToString(),
+            operation: arp.Operation.ToString());
     }
 }

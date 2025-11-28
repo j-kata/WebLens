@@ -6,12 +6,14 @@ namespace WebLens.Core.Models;
 public class ParsedPacket(
     TcpInfo? tcpData, UdpInfo? udpData,
     IpInfo? ipData, EthernetInfo? ethernetData,
+    ArpInfo? arpData,
     DateTime timestamp, int length)
 {
     public TcpInfo? TcpData { get; init; } = tcpData;
     public UdpInfo? UdpData { get; init; } = udpData;
     public IpInfo? IpData { get; init; } = ipData;
     public EthernetInfo? EthernetData { get; init; } = ethernetData;
+    public ArpInfo? ArpData { get; init; } = arpData;
     public DateTime Timestamp { get; init; } = timestamp;
     public int Length { get; init; } = length;
 
@@ -23,6 +25,7 @@ public class ParsedPacket(
         if (UdpData != null) sb.AppendLine($"UDP: {UdpData}");
         if (IpData != null) sb.AppendLine($"IP: {IpData}");
         if (EthernetData != null) sb.AppendLine($"Ethernet: {EthernetData}");
+        if (ArpData != null) sb.AppendLine($"ARP: {ArpData}");
         return sb.ToString();
     }
 }
