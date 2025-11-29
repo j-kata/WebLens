@@ -30,30 +30,6 @@ public static class ParsingService
             length: capturedPacket.Length);
     }
 
-    // private static HttpInfo? ExtractHttpInfo(Packet packet)
-    // {
-    //     var tcp = packet.Extract<TcpPacket>();
-    //     if (tcp == null) return null;
-
-    //     var payloadData = tcp.PayloadData;
-    //     if (payloadData == null || payloadData.Length == 0) return null;
-
-    //     var payloadString = System.Text.Encoding.ASCII.GetString(payloadData);
-    //     if (payloadString.StartsWith("HTTP/") || payloadString.Contains("HTTP/"))
-    //     {
-    //         // Simple parsing for demonstration; real HTTP parsing would be more complex
-    //         var lines = payloadString.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
-    //         var requestLine = lines[0];
-    //         var parts = requestLine.Split(' ');
-    //         if (parts.Length >= 3)
-    //         {
-    //             return new HttpInfo(method: parts[0], url: parts[1], version: parts[2]);
-    //         }
-    //     }
-
-    //     return null;
-    // }
-
     private static ApplicationInfo? ExtractAppInfo(TcpInfo? tcpInfo, UdpInfo? udpInfo)
     {
         var (srcPort, destPort) = GetPorts(tcpInfo, udpInfo);
@@ -138,10 +114,10 @@ public static class ParsingService
         if (arp == null) return null;
 
         return new ArpInfo(
-            senderMac: arp.SenderHardwareAddress.ToString(),
-            senderIp: arp.SenderProtocolAddress.ToString(),
-            targetMac: arp.TargetHardwareAddress.ToString(),
-            targetIp: arp.TargetProtocolAddress.ToString(),
+            sourceMac: arp.SenderHardwareAddress.ToString(),
+            sourceIp: arp.SenderProtocolAddress.ToString(),
+            destinationMac: arp.TargetHardwareAddress.ToString(),
+            destinationIp: arp.TargetProtocolAddress.ToString(),
             operation: arp.Operation.ToString());
     }
 }
