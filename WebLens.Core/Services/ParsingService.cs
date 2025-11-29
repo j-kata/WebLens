@@ -1,4 +1,5 @@
 using PacketDotNet;
+using PacketDotNet.Lldp;
 using WebLens.Core.Constants;
 using WebLens.Core.Models;
 using WebLens.Core.Models.ProtocolData;
@@ -53,24 +54,25 @@ public static class ParsingService
     //     return null;
     // }
 
-    private static AppInfo? ExtractAppInfo(TcpInfo? tcpInfo, UdpInfo? udpInfo)
+    private static ApplicationInfo? ExtractAppInfo(TcpInfo? tcpInfo, UdpInfo? udpInfo)
     {
-        if (tcpInfo == null && udpInfo == null) return null;
+        var (srcPort, destPort) = GetPorts(tcpInfo, udpInfo);
+        string? protocol =
+            WellKnownPorts.GetProtocolForPort(srcPort) ??
+            WellKnownPorts.GetProtocolForPort(destPort);
 
-        string? protocol = null;
+        return protocol != null
+            ? new ApplicationInfo(protocol: protocol, details: null)
+            : null;
+    }
+
+    private static (ushort srcPort, ushort destPort) GetPorts(TcpInfo? tcpInfo, UdpInfo? udpInfo)
+    {
         if (tcpInfo != null)
-        {
-            PortProtocol.WellKnownPorts.TryGetValue(tcpInfo.DestinationPort, out var destProtocol);
-            PortProtocol.WellKnownPorts.TryGetValue(tcpInfo.SourcePort, out var srcProtocol);
-            protocol = destProtocol ?? srcProtocol;
-        }
-        else if (udpInfo != null)
-        {
-            PortProtocol.WellKnownPorts.TryGetValue(udpInfo.DestinationPort, out var destProtocol);
-            PortProtocol.WellKnownPorts.TryGetValue(udpInfo.SourcePort, out var srcProtocol);
-            protocol = destProtocol ?? srcProtocol;
-        }
-        return new AppInfo(protocol: protocol ?? "Unknown", details: null);
+            return (tcpInfo.SourcePort, tcpInfo.DestinationPort);
+        if (udpInfo != null)
+            return (udpInfo.SourcePort, udpInfo.DestinationPort);
+        return (0, 0);
     }
 
     private static UdpInfo? ExtractUdpInfo(Packet packet)
